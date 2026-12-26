@@ -26,38 +26,34 @@ each value by its bold name. If a value still reads `[FILL IN: …]`, the rule i
 yet. Work out that value from the repository itself, and tell the user which values are missing
 so they can fill them in.
 
-- **Crates:** [FILL IN: the workspace's crates and what each is for, or where a map of them
-  lives, for example the workspace map in `AGENTS.md`]
-- **Toolchain:** [FILL IN: the edition, the pinned toolchain, and the minimum supported Rust
-  version (MSRV), for example edition 2024, 1.99.0 in `rust-toolchain.toml`, and
-  `rust-version = "1.96"`]
-- **Check commands:** [FILL IN: the commands that must pass before you report done, for example
-  `cargo fmt --all --check`, `cargo clippy --workspace --all-targets --locked -- -D warnings`,
-  and `cargo test --workspace --locked`]
-- **Lint configuration:** [FILL IN: where lints are set, for example `[workspace.lints]` in the
-  root `Cargo.toml`, plus `clippy.toml`]
+- **Crates:** the table under "Crates and layers" in `docs/01-architecture.md`
+- **Toolchain:** edition 2024, Rust 1.100.1 pinned in `rust-toolchain.toml` with `clippy`,
+  `rustfmt`, and `llvm-tools`, and `rust-version = "1.100"` in `[workspace.package]`, all from M1.1
+- **Check commands:** from M1.1, `cargo fmt --all --check`,
+  `cargo clippy --workspace --all-targets --locked -- -D warnings`, and
+  `cargo test --workspace --locked`; from M1.2, `cargo xtask ci`, which runs all three and the
+  project's other checks
+- **Lint configuration:** `[workspace.lints]` in the root `Cargo.toml`, which every crate inherits,
+  from M1.1
 - **Dependency policy:** `dependencies.md` in this folder
 - **Unsafe policy:** forbidden in the compiler's own code. Once M7 needs it, the runtime may use
   it, after an accepted architecture decision record (ADR).
-- **Untrusted input:** [FILL IN: the modules that read data from outside the program (files, the
-  network, users), and where their limits are defined, or "none"]
-- **Errors:** [FILL IN: the error-handling pattern, for example one error enum per library crate
-  implementing `Display` and `std::error::Error`, mapped to exit codes in the CLI]
-- **Logging:** [FILL IN: how code reports diagnostics, for example the `tracing` crate or the
-  project's own log macros, and which crates may print to stdout or stderr]
-- **Languages:** [FILL IN: the languages users see the program's text in, which are right to
-  left, where that text lives, for example Fluent files in `locales/<tag>/main.ftl`, and who
-  reviews translations, or "English only"]
-- **Concurrency:** [FILL IN: the threading and async model, for example `std::thread::scope`
-  only, or `tokio` with the multi-threaded runtime, or "none"]
-- **Public API:** [FILL IN: crates whose public API other code depends on, and how breaking
-  changes are caught, for example `cargo semver-checks`, or "none"]
-- **Published crates:** [FILL IN: the crates published to crates.io, each of which needs a README
-  of its own and docs.rs settings, or "none"]
+- **Untrusted input:** `mgod-syntax` reads source files, `mgod-engine` reads `mgod.toml`, and
+  `mgod-mcp` reads messages from agents. `docs/specs/syntax.md` and `docs/specs/mcp.md` hold their
+  limits.
+- **Errors:** a mistake in a Machinegod program is a diagnostic from `mgod-diag`. For everything
+  else, each crate has one error type that implements `Display` and `std::error::Error`, and
+  `mgod-cli` maps it to an exit code.
+- **Logging:** none. Only `mgod-cli` and `xtask` print to stdout or stderr, and `mgod-mcp` writes
+  only protocol messages to stdout.
+- **Languages:** English only
+- **Concurrency:** one thread, with no async runtime
+- **Public API:** none; the crates are internal parts of `mgod`
+- **Published crates:** none yet
 - **Design docs:** `docs/specs/<name>.md`, as **Specs** in `roadmap-and-docs.md` lists them
-- **Test layout:** [FILL IN: where tests, fixtures, benchmarks, and fuzz targets live, for
-  example unit tests beside the code, integration tests in each crate's `tests/`, and fuzz
-  targets in `fuzz/`]
+- **Test layout:** unit tests beside the code, integration tests in each crate's `tests/`, and
+  Machinegod programs that several crates test with in `tests/programs/`. Fuzz tests use
+  `mgod-testkit` and run with the others.
 
 ## Decisions that are the user's
 

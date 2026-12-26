@@ -24,12 +24,9 @@ the task", and **Explanations** as "only what isn't obvious".
 - **Decisions to ask about:** starting a benchmark run, which only the user does; whether to go on
   after the M0 gate and Gate A; approving an unsafe module, or any change to one; and replacing the
   project's own native back end
-- **Review points:** [FILL IN: when to stop and wait for the user to review the work before you
-  go on, for example "after a plan that includes a decision that is the user's, and at the end of
-  the task", or "after each step"]
-- **Explanations:** [FILL IN: how much to explain in your replies, and for whom, for example
-  "only what isn't obvious", or "the user is learning Rust, so explain each ownership and
-  lifetime choice"]
+- **Review points:** after a plan that includes a decision that is the user's, and at the end of
+  the task
+- **Explanations:** only what isn't obvious
 
 ## Before you start
 

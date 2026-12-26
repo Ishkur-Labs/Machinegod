@@ -20,14 +20,17 @@ so they can fill them in. Until **Git access** is filled in, treat it as "read-o
   on a push yet; M1.5 adds CI.
 - **Scopes:** the areas that **Task IDs** in `roadmap-and-docs.md` lists, and `claude` for
   `.claude/`
-- **Changes that travel together:** [FILL IN: changes that must share one commit here, for
-  example a post and the data entry it needs, or a roadmap task's code, tests, and ticked
-  checkbox, or "none"]
-- **Task IDs:** [FILL IN: how a summary line names a tracked task, for example "end the summary
-  with the roadmap task's ID in parentheses: `(M1.5)`", or "none"]
-- **Breaking changes:** [FILL IN: what counts as a breaking change here, and any record a break
-  must name, for example a changed published URL, or a break in the public API or file format
-  that names the architecture decision record (ADR) recording it]
+- **Changes that travel together:** a roadmap task's code and tests, with its tick, the **Status
+  locations**, and the other documents that "Documentation" in `CONTRIBUTING.md` lists for it; a
+  new dependency, with its row in the register in `docs/02-dependency-policy.md`; and a changed
+  decision, with every document that states it. A rule's filled-in "Project details" get a commit
+  of their own.
+- **Task IDs:** end the summary with the roadmap task's ID in parentheses: `(M1.5)`. A commit that
+  does no roadmap task has no ID.
+- **Breaking changes:** a change that stops a valid Machinegod program from compiling or changes
+  what it does, or that changes the meaning of an error code, the `--json` output, the format of
+  `mgod.toml`, or the inputs or results of the MCP tools. Each names the decision record that
+  allows it.
 
 ## Handing off commit messages
 

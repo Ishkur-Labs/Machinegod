@@ -29,13 +29,11 @@ so they can fill them in.
 - **Sources of truth:** the code and a command's real output for what is built, `docs/decisions.md`
   for what was decided, the roadmap for what is planned, and, for hardware, the maker's data sheet
   and register file
-- **Preview command:** [FILL IN: how to see the rendered result, for example
-  `bundle exec jekyll serve` or `cargo doc --no-deps`, or "none"]
+- **Preview command:** none for Markdown, which GitHub renders; from M1.1,
+  `cargo doc --workspace --no-deps` for doc comments
 - **Commit rule:** `commits.md` in this folder
-- **Existing British spellings:** [FILL IN: "fix" to correct a British spelling wherever you see
-  one, or "report" to leave it and mention it in your summary so the user can decide]
-- **Formal documents:** [FILL IN: files that take no contractions, for example a resume, legal
-  text, or a privacy policy, or "none"]
+- **Existing British spellings:** "fix"
+- **Formal documents:** none
 
 ## English: spelling and word choice
 

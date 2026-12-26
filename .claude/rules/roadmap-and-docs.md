@@ -2,6 +2,7 @@
 paths:
   - "docs/**"
   - "AGENTS.md"
+  - "CLAUDE.md"
   - "CONTRIBUTING.md"
   - "README.md"
   - "diagrams/**"
@@ -32,8 +33,8 @@ so they can fill them in.
   release.
 - **Specs:** `docs/specs/<name>.md`, one for each part of the language or the toolchain:
   `language`, `effects`, `memory`, `diagnostics`, `syntax`, `fmt`, `types`, `stdlib`, `interp`,
-  `rules`, `testing`, `engine`, `mcp`, and `cli`. Add `backend`, `low-level`, and `package` when
-  that work is planned.
+  `rules`, `testing`, `engine`, `mcp`, `cli`, `low-level`, and `package`. Add `backend` when that
+  work is planned.
 - **Task IDs:** `M<milestone>.<task>`. The areas are the crate names without `mgod-`, and `bench`,
   `language`, `effects`, `examples`, `docs`, `repo`, `ci`, and `xtask`.
 - **Environments:** Linux on x86-64 first, then macOS and Windows in CI. Benchmark runs need the

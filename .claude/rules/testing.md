@@ -25,23 +25,19 @@ branches".
 
 - **Test commands:** `cargo xtask ci`, from M1.2, which runs every test along with the format,
   lint, API documentation, and third-party code checks
-- **Coverage command:** [FILL IN: the command that measures coverage and fails below the
-  **Coverage floor**, for example `pytest --cov=src --cov-branch --cov-fail-under=100` or
-  `cargo llvm-cov --fail-under-regions 100`, or "none"]
-- **Coverage floor:** [FILL IN: the coverage the **Coverage command** enforces, for example "100%
-  of lines and branches", or, while older code catches up, today's figure, such as "87% of
-  lines", which only ever goes up]
-- **Coverage exclusions:** [FILL IN: the code that coverage leaves out, each with the reason it
-  can't run under test, for example generated code in `src/generated/`, or "none"]
-- **Mutation command:** [FILL IN: the command that checks whether the tests catch small changes
-  to the code, for example `cargo mutants` or `mutmut run`, or "none"]
+- **Coverage command:** `cargo xtask coverage`, from M1.4, which uses Rust's own coverage
+  instrumentation and the toolchain's `llvm-tools`; `cargo xtask ci` runs it
+- **Coverage floor:** 100% of lines and regions. Stable Rust can't measure branches, so regions
+  stand in for them.
+- **Coverage exclusions:** none
+- **Mutation command:** none; `cargo-mutants` is third-party code (ADR-0028)
 - **Performance budgets:** `mgod check` in under 200 ms after one edit to a 50,000-line project;
   `mgod guide` in at most 3,000 tokens; and native programs in at most 2 times the time and peak
   memory of the same job in Rust. M1.2 records the computer they are measured on. No test enforces
   them yet.
-- **Security checks:** [FILL IN: the security tests that run with the others, for example the
-  fuzz targets in `fuzz/` and how long each runs in CI, a dependency audit such as `cargo audit`,
-  and where the tests for each kind of outside input live]
+- **Security checks:** fuzz tests with fixed seeds for the lexer (M2.3), the parser (M2.4), and the
+  messages that `mgod mcp` reads (M4.3), and tests with a hostile `mgod.toml` (M3.8).
+  `cargo xtask ci` runs them all.
 - **CI:** none yet. From M1.5, GitHub runs `cargo xtask ci` on Linux, macOS, and Windows, and from
   M1.6, `main` takes a change only when its checks pass.
 

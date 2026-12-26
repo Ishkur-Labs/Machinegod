@@ -24,11 +24,9 @@ party, and until **Approved exceptions** is filled in, treat it as "none".
 
 - **Allowed publishers:** `https://github.com/jabbott-iii` and
   `https://crates.io/users/jabbott-iii`
-- **Platform:** [FILL IN: the languages, toolchains, software development kits (SDKs), operating
-  systems, and services the project is built on, whose official parts don't count as
-  dependencies, for example "Rust's toolchain and standard library", "the Android SDK and the
-  Android Gradle Plugin", or "GitHub Actions and the actions that the `actions` and `github`
-  organizations publish"]
+- **Platform:** Rust's toolchain and standard library, and the components that `rustup` installs
+  with them, such as `clippy`, `rustfmt`, and `llvm-tools`; Git; and GitHub Actions, with the
+  actions that the `actions` and `github` organizations publish, each pinned to a full commit hash
 - **Manifests:** the root `Cargo.toml` and each crate's, and `Cargo.lock`, from M1.1; and the
   `uses:` lines in `.github/workflows/`, from M1.5
 - **Tree commands:**
