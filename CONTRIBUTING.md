@@ -18,7 +18,7 @@ Update the documents in the same change as the work they describe.
 | A dependency | The register in [the dependency policy](docs/02-dependency-policy.md) |
 | A supported system or processor | [The platforms document](docs/03-platforms.md) |
 | A check, a test tool, or CI | [The quality document](docs/04-quality.md) |
-| A command or its output | [The command-line spec](docs/specs/cli.md), and the guide once M4.4 builds it |
+| A command or its output | [The command-line spec](docs/specs/cli.md), the guide once M4.4 builds it, and the agent skill once M4.9 does |
 | An error message or its code | [The diagnostics spec](docs/specs/diagnostics.md) |
 | A limit on outside input | The spec of the part that reads it |
 | A goal, a non-goal, a budget, or an assumption | [The overview](docs/00-overview.md), after the owner agrees |

@@ -548,6 +548,26 @@ finish a task.
   - Verify: `cargo test -p mgod-cli --locked` (expect success); `cargo xtask ci` (expect success); the
     owner's token count (expect 3,000 or fewer)
 
+- [ ] **M4.9 — cli: agent skill**
+  - Note (2026-12-26): added at the owner's request.
+  - ⏳ needs the owner: count the skill's tokens with `o200k_base`, outside this repository.
+  - Depends: M4.2, M4.3, M4.4
+  - Do:
+    - Write `skills/machinegod/SKILL.md` from the draft in [the command-line spec](specs/cli.md), "The
+      agent skill", and build it into `mgod` (ADR-0030, a skill that points to the guide).
+    - Build `mgod skill`, which prints it, and `mgod skill install`, which writes it where Claude Code
+      and most other agents look.
+    - Test the rules of the Agent Skills format here, because the format's own checker is third-party
+      code.
+    - Set the size in bytes that matches the owner's count, and add a test that enforces it.
+    - Add the limit to **Performance budgets** in [the testing rule](../.claude/rules/testing.md).
+  - Accept:
+    - The printed copy, the installed copies, and the file in this repository are identical.
+    - Every command that the skill names exists.
+    - The skill follows the format's rules and takes at most 500 tokens.
+  - Verify: `cargo test -p mgod-cli --locked` (expect success); `cargo xtask ci` (expect success); the
+    owner's token count (expect 500 or fewer)
+
 - [ ] **M4.5 — stdlib: password hashing and tokens**
   - Depends: M3.5
   - Decide first: which exception to allow for password hashing and secure random tokens, if any
@@ -574,10 +594,11 @@ finish a task.
     each solution (expect success)
 
 - [ ] **M4.7 — bench: add Machinegod to the kit**
-  - Depends: M4.3, M4.4, M4.6
+  - Depends: M4.3, M4.4, M4.6, M4.9
   - Do:
-    - Add Machinegod as a fifth language in the kit. The agent gets `mgod`, the guide, and the MCP
-      server.
+    - Add Machinegod as a fifth language in the kit. The agent gets `mgod`, the guide, the installed
+      agent skill, and the MCP server, as a real user's agent would. The skill's tokens count with the
+      rest.
   - Accept:
     - The kit checks Machinegod in the same way as the other four languages.
   - Verify: `python3 bench.py selftest`, in the kit's folder (expect `The kit works.`, with Machinegod
@@ -588,6 +609,12 @@ finish a task.
 - [ ] An agent that has only `mgod` and the guide finishes one new task that isn't in the benchmark.
   - Check: the owner writes the task, starts the agent, and watches it work (expect a program that passes
     `mgod verify` and does what the task asked)
+  - Evidence: —
+- [ ] With the skill installed, an agent that is asked to change a `.mgod` file runs `mgod guide` without
+  being told to.
+  - Check: the owner installs the skill in a small project that isn't in the benchmark, asks an agent for
+    one change without naming the guide or the skill, and watches it work (expect `mgod guide` to run
+    before the first edit)
   - Evidence: —
 
 ---
@@ -603,8 +630,12 @@ Rust, and the owner decides whether to go on.
   - Depends: M4.7, M0.5
   - Do:
     - Run the pilot, and sort its failures as M0.3 does.
+    - Count the runs in which the agent loaded the skill, and those in which it ran `mgod guide`. The
+      transcripts show both, so this needs no extra runs.
   - Accept:
     - One run for each task is recorded, with no held-back task among them.
+    - Both counts are recorded, and compared with "Revisit when" in ADR-0030 (a skill that points to the
+      guide).
   - Verify: the kit's results command, which M0.1 records (expect one Machinegod run for each task that
     isn't held back)
 

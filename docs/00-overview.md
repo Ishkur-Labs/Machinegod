@@ -58,11 +58,13 @@ the prototype. Gate B, part of M13 in the backlog, tests the finished language.
 ## Budgets
 
 M1.2 records the computer that the time and memory budgets are measured on. ADR-0029 says how the
-guide's tokens are counted, and the benchmark kit counts the tokens for each task.
+guide's tokens are counted, and ADR-0030 counts the agent skill's in the same way. The benchmark kit
+counts the tokens for each task.
 
 | Budget | Target |
 | :- | :- |
 | `mgod guide` | At most 3,000 tokens |
+| The agent skill, which sends agents to the guide | At most 500 tokens |
 | `mgod check` after one edit, 50,000-line project | Under 200 ms |
 | Solve rate at Gate A | Within 5 points of the best other language |
 | Tokens per solved task at Gate A | At most 1.25 times the best other language |
@@ -102,7 +104,7 @@ S is one or two roadmap tasks, M is three to six, L is seven to 15, and XL is mo
 
 | Risk | Mitigation |
 | :- | :- |
-| Models have never seen Machinegod, so they start behind | Familiar syntax, a short guide taught by example, and Gate A before the large investments |
+| Models have never seen Machinegod, so they start behind | Familiar syntax, a short guide taught by example, an agent skill that points to it, and Gate A before the large investments |
 | Agents write Rust out of habit | Accept what is harmless and explain the rest ([syntax spec](specs/syntax.md), "Rust habits") |
 | Strict rules cause more retries than they prevent bugs | Test the rules at Gate A, and drop those that don't pay off |
 | The memory method is slow in practice | Trial before the back end. Optimized reference counting can replace it without changing any program. |

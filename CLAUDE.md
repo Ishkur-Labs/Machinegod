@@ -35,7 +35,7 @@ Read the documents for the area you are about to touch, and no more than that.
 | `mgod-testing` | [Testing](docs/specs/testing.md) |
 | `mgod-engine` | [Engine](docs/specs/engine.md) |
 | `mgod-mcp` | [MCP](docs/specs/mcp.md) |
-| `mgod-cli`, or the guide | [Command line](docs/specs/cli.md) |
+| `mgod-cli`, the guide, or the agent skill | [Command line](docs/specs/cli.md) |
 | Hardware, unsafe modules, or C libraries | [Low-level code](docs/specs/low-level.md) |
 | Packages and builds | [Packages](docs/specs/package.md) |
 

@@ -58,7 +58,7 @@ M1.1 creates these crates, and M1.7 adds the check that keeps each one to its ro
 
 ## Source layout
 
-M1.1 creates this layout:
+M1.1 creates this layout, apart from `skills/`, which M4.9 adds:
 
 ```text
 Cargo.toml            the workspace, its lints, and the versions it shares
@@ -66,6 +66,7 @@ rust-toolchain.toml   the pinned Rust version
 crates/<name>/        one folder for each mgod- crate
 xtask/                the project's own checks
 tests/programs/       Machinegod programs that several crates test with
+skills/machinegod/    the agent skill that mgod carries
 docs/                 these documents
 ```
 

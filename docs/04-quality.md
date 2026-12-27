@@ -39,8 +39,9 @@ match.
 | Coverage | A line or region that no test runs (ADR-0028, coverage from Rust's own tools) | M1.4 |
 | Roadmap and records | A broken task order, a missing trigger, or a task or record that doesn't exist | M1.4 |
 | Crate layers | A crate that uses one its row in [the architecture](01-architecture.md) doesn't list | M1.7 |
-| Guide | An example that doesn't run, or a guide over its size | M4.4 |
 | Check speed | An edit that makes `mgod check` do more work than it should | M4.8 |
+| Guide | An example that doesn't run, or a guide over its size | M4.4 |
+| Agent skill | A skill that breaks its format's rules, names a missing command, or is over its size | M4.9 |
 
 ## Continuous integration
 
@@ -62,8 +63,8 @@ grades it.
   This repository is public.
 - **At least a third of the tasks are held back** from M0.4 on. They are written in a separate
   session, so agents that work on this project never see them.
-- **Never fit the project to a task.** Don't write the guide, an error message, or a rule around a
-  benchmark task. Use other examples.
+- **Never fit the project to a task.** Don't write the guide, the agent skill, an error message, or a
+  rule around a benchmark task. Use other examples.
 
 The measures, in order of importance:
 

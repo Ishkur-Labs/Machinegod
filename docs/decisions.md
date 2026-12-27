@@ -5,7 +5,7 @@ record (ADR): one significant decision, what led to it, and what would change it
 numbered in order and never renumbered. An accepted decision is never edited; a new record
 supersedes it.
 
-The project's owner accepted records 0001 to 0029 on December 26, 2026. Most were first decided on
+The project's owner accepted records 0001 to 0030 on December 26, 2026. Most were first decided on
 December 25 or 26, 2026, before this log existed.
 
 Several records cite published research. Most of those papers are preprints, and this project hasn't
@@ -572,3 +572,36 @@ reproduced any of their results.
 - **Alternatives considered:**
   - A tokenizer in the test tools: it isn't impossible to avoid, so the dependency rule refuses it.
 - **Revisit when:** the guide's language or format changes enough that bytes no longer track tokens.
+
+## ADR-0030 — Ship an agent skill that points to the guide
+
+- **Status:** Accepted
+- **Date:** 2026-12-26
+- **Context:** `mgod guide` teaches the language only to an agent that knows to run it. An agent skill
+  is a short file of instructions that a coding agent loads when a task matches the skill's
+  description. The [Agent Skills format](https://agentskills.io/specification) is an open format for
+  such files, and only a skill's name and description, about 100 tokens, load in every session. Two
+  other languages ship skills, as of December 26, 2026:
+  - Mojo publishes [its skills](https://github.com/modular/skills) in a repository of their own,
+    because models [write outdated Mojo](https://mojolang.org/docs/tools/skills/). The skill for its
+    syntax is about 36 KB, and says that stable versions of Mojo may differ from it.
+  - Zero, a toolchain for agents, has
+    [a skill of about 6 KB](https://github.com/vercel-labs/zerolang/tree/HEAD/skills/zerolang). Its own
+    command prints the copy that came with the installed version.
+- **Decision** (the owner agreed on 2026-12-26): Ship one skill, named `machinegod`, inside `mgod`. It
+  tells the agent to run `mgod guide` and names the main commands, and it doesn't teach the language
+  itself. It takes at most 500 tokens, counted as ADR-0029 counts the guide's. `mgod skill` prints it,
+  and `mgod skill install` adds it to a project.
+- **Consequences:**
+  - Good: the language is taught in one place, and that text always matches the installed `mgod`.
+  - Good: a session that doesn't use Machinegod pays only for the name and description.
+  - Bad: the agent must run one more command before it writes code, and it may skip that step.
+  - Bad: an installed skill is a copy, so its short text can still fall behind a newer `mgod`.
+  - Follow-up: M4.9 builds the skill, and M5.1 records how often agents load it and run the guide.
+- **Alternatives considered:**
+  - Put the whole guide in the skill: an installed copy would teach old syntax after an update.
+  - Keep the skill in a repository of its own, as Mojo does: nothing would tie it to the installed
+    version.
+  - Leave the instructions to each project's own agent file, such as `CLAUDE.md`: every project would
+    have to write them, and they would load in every session.
+- **Revisit when:** the M5.1 pilot shows that agents don't load the skill, or load it and skip the guide.
